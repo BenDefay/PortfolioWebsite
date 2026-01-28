@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analyst Portfolio</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Prism.js for code highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #34495e;
+            --bg-light: #D3D3D3;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0 80px;
+            margin-top: 56px;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-alt {
+            background-color: var(--bg-light);
+        }
+        
+        .skill-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            color: #f8f8f2;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .project-card-body {
+            padding: 1.5rem;
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .badge-custom {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 0.25rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-graph-up-arrow"></i> Benjamin Defay
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1>Benjamin Defay</h1>
+                    <p>Transforming data into actionable insights through advanced analytics and machine learning</p>
+                    <a href="#contact" class="btn btn-light btn-lg me-2">
+                        <i class="bi bi-envelope"></i> Get in Touch
+                    </a>
+                    <a href="#projects" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-folder"></i> View Projects
+                    </a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <i class="bi bi-bar-chart-line" style="font-size: 15rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <h3>Welcome to My Portfolio</h3>
+                    <p>
+                        I am a passionate data analyst with expertise in statistical analysis, machine learning, 
+                        and data visualization. With a strong foundation in Python, R, SQL, and Power BI, I specialize in 
+                        turning complex data into meaningful insights that drive business decisions.
+                    </p>
+                    <p>
+                        My work spans across various domains including predictive modeling, data cleaning, 
+                        time series analysis, and data visualization. I am committed to continuous learning and staying 
+                        abreast of the latest developments in data science and artificial intelligence.
+                    </p>
+                    <div class="mt-4">
+                        <h5>Key Expertise:</h5>
+                        <ul>
+                            <li>Machine Learning Implementation</li>
+                            <li>Statistical Analysis & Hypothesis Testing</li>
+                            <li>Data Visualization & Storytelling</li>
+                            <li>Big Data Processing & Cloud Computing</li>
+                            <li>Data Cleaning & Preprocessing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card shadow">
+                        <div class="card-body p-4">
+                            <h4 class="mb-4">Education & Certifications</h4>
+                            <div class="mb-3">
+                                <h5><i class="bi bi-mortarboard text-primary"></i> Master's in Quantitative Economics</h5>
+                                <p class="text-muted">Boston University | 2024 - 2026</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5><i class="bi bi-mortarboard text-primary"></i> Bachelor's in Mathematics</h5>
+                                <p class="text-muted">Cornell University | 2021 - 2023</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5><i class="bi bi-mortarboard text-primary"></i> Transferred</h5>
+                                <p class="text-muted">Rensselaer Polytechnic Institute | 2019 - 2020</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="row g-4">
+                <!-- Python -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="text-center">
+                            <i class="bi bi-code-slash skill-icon"></i>
+                            <h4>Python</h4>
+                            <p class="text-muted">Advanced proficiency in data science libraries</p>
+                        </div>
+                        <div class="code-block">
+                            <pre><code class="language-python">import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+# Load and prepare data
+df = pd.read_csv('data.csv')
+X = df.drop('target', axis=1)
+y = df['target']
+
+# Train model
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+model = RandomForestClassifier(n_estimators=100)
+model.fit(X_train, y_train)
+
+# Evaluate
+accuracy = model.score(X_test, y_test)
+print(f'Accuracy: {accuracy:.2%}')</code></pre>
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge-custom">pandas</span>
+                            <span class="badge-custom">numpy</span>
+                            <span class="badge-custom">scikit-learn</span>
+                            <span class="badge-custom">matplotlib</span>
+                            <span class="badge-custom">sqlite3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- R -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="text-center">
+                            <i class="bi bi-graph-up skill-icon"></i>
+                            <h4>R</h4>
+                            <p class="text-muted">Statistical computing and data analysis</p>
+                        </div>
+                        <div class="code-block">
+                            <pre><code class="language-r">library(dplyr)
+library(ggplot2)
+library(caret)
+
+# Data manipulation
+data <- read.csv("data.csv") %>%
+  filter(!is.na(target)) %>%
+  mutate(category = as.factor(category))
+
+# Statistical analysis
+model <- train(
+  target ~ ., 
+  data = data,
+  method = "rf",
+  trControl = trainControl(method = "cv", number = 10)
+)
+
+# Visualization
+ggplot(data, aes(x = feature1, y = target)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  theme_minimal()</code></pre>
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge-custom">tidyverse</span>
+                            <span class="badge-custom">ggplot2</span>
+                            <span class="badge-custom">dplyr</span>
+                            <span class="badge-custom">rmarkdown</span>
+                            <span class="badge-custom">lubridate</span>
+                            <span class="badge-custom">haven</span>
+                            <span class="badge-custom">readxl</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SQL -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-card">
+                        <div class="text-center">
+                            <i class="bi bi-database skill-icon"></i>
+                            <h4>SQL</h4>
+                            <p class="text-muted">Database queries and data manipulation</p>
+                        </div>
+                        <div class="code-block">
+                            <pre><code class="language-sql">-- Complex query with joins and aggregations
+-- Outputs the total cost of each customer's orders including the delivery fee and tip
+WITH
+  customer_payment_info AS (
+    WITH
+      order_price_info AS (
+        SELECT
+          oi.item_price_at_order,
+          oi.quantity,
+          oi.order_id,
+          o.customer_id,
+          d.tip_amount,
+          o.delivery_fee
+        FROM
+          order_items oi
+          LEFT JOIN orders o ON oi.order_id = o.order_id
+          LEFT JOIN deliveries d ON oi.order_id = d.order_id
+      )
+    SELECT
+      customer_id,
+      tip_amount,
+      delivery_fee,
+      SUM(item_price_at_order * quantity) AS order_total
+    FROM
+      order_price_info
+    GROUP BY
+      order_id
+    ORDER BY
+      customer_id
+  )
+SELECT
+  customer_id,
+  SUM(tip_amount + delivery_fee + order_total) AS customer_total
+FROM
+  customer_payment_info
+GROUP BY
+  customer_id
+ORDER BY
+  customer_id;</code></pre>
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge-custom">SQLite</span>
+                            <span class="badge-custom">SQL Server</span>
+                            <span class="badge-custom">SQLite Cloud</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Skills -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Additional Tools & Technologies</h3>
+                    <div class="text-center">
+                        <span class="badge-custom">Git</span>
+                        <span class="badge-custom">Power BI</span>
+                        <span class="badge-custom">Jupyter</span>
+                        <span class="badge-custom">TensorFlow</span>
+                        <span class="badge-custom">Bash</span>
+                        <span class="badge-custom">Linux</span>
+                        <span class="badge-custom">Stata</span>
+                        <span class="badge-custom">Excel</span>
+                        <span class="badge-custom">Matlab</span>
+                        <span class="badge-custom">C++</span>
+                        <span class="badge-custom">Java</span>
+                        <span class="badge-custom">C</span>
+                        <span class="badge-custom">Machine Learning</span>
+                        <span class="badge-custom">Super Computer Jobs</span>
+                        <span class="badge-custom">Object Oriented Programming</span>
+                        <span class="badge-custom">Stochastic and Deterministic Mathematical Modeling</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-robot text-white" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="project-card-body">
+                            <h5>Food Delivery Full Data Pipeline</h5>
+                            <p class="text-muted">
+                                Built a full data pipeline for a master's project analyzing a food delivery marketplaceusing Python and SQL. Analysis includes SQL database queries, data cleaning, data visualization and machine learning.
+                            </p>
+                            <div class="mb-2">
+                                <span class="badge bg-primary">Python</span>
+                                <span class="badge bg-info">SQLite</span>
+                                <span class="badge bg-success">Pandas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-graph-up-arrow text-white" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="project-card-body">
+                            <h5>Historical Railway Research Project</h5>
+                            <p class="text-muted">
+                                Literature review and preliminary data collection for historical railway analysis. Then data analysis in Python and R specifically difference of differences tests on effect of railways on racial divides following emancipation.
+                            </p>
+                            <div class="mb-2">
+                                <span class="badge bg-danger">R</span>
+                                <span class="badge bg-warning text-dark">Python</span>
+                                <span class="badge bg-info">Excel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-image text-white" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="project-card-body">
+                            <h5>Forest Fire Simulations</h5>
+                            <p class="text-muted">
+                                Stochastic, deterministic and machine learning models of forest fires using MATLAB. Simulations can be used to analyze the ideal placement for camps to reduce risk.
+                            </p>
+                            <div class="mb-2">
+                                <span class="badge bg-warning text-dark">MATLAB</span>
+                                <span class="badge bg-success">Machine Learning</span>
+                                <span class="badge bg-info">Mathematical Modeling</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-chat-dots text-white" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="project-card-body">
+                            <h5>Strawbery Pollination Project</h5>
+                            <p class="text-muted">
+                                Matlab image processing project to analyze the effectiveness of different pollination methods on strawberry yield. Additionally employed python for data analysis.
+                            </p>
+                            <div class="mb-2">
+                                <span class="badge bg-primary">Matlab</span>
+                                <span class="badge bg-info">Python</span>
+                                <span class="badge bg-success">Image Processing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-database text-white" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="project-card-body">
+                            <h5>Nanoscale Wire simulations of MAX Materials</h5>
+                            <p class="text-muted">
+                                Used python to run simulations of MAX materials at the nanoscale using the DFT method on a supercomputer. Goal was to find new potential materials for use in nanoscale wires due to edge effects reducing conductivity of conventional wire materials.
+                            </p>
+                            <div class="mb-2">
+                                <span class="badge bg-primary">Python</span>
+                                <span class="badge bg-warning text-dark">Bash</span>
+                                <span class="badge bg-success">Slurm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-bar-chart text-white" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="project-card-body">
+                            <h5>NYC Building Analysis</h5>
+                            <p class="text-muted">
+                                R analysis and Power BI dashboarding of NYC building prices for a hypothetical realty company. Analysis examines the housing market, contributing factors of house price and more.
+                            </p>
+                            <div class="mb-2">
+                                <span class="badge bg-danger">R</span>
+                                <span class="badge bg-warning text-dark">Power BI</span>
+                                <span class="badge bg-info">ggplot2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+        <div class="container">            
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <h4 class="mb-4">Connect With Me</h4>
+                    <div class="social-links">
+                        <a href="https://github.com/BenDefay" target="_blank"><i class="bi bi-github"></i></a>
+                        <a href="https://www.linkedin.com/in/benjamin-defay-490006288/" target="_blank"><i class="bi bi-linkedin"></i></a>
+                        <a href="mailto:defayben@gmail.com"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p><a href="mailto:defayben@gmail.com" style="color: white; text-decoration: none;">defayben@gmail.com</a></p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p>Built with Bootstrap 5</i></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Prism.js for code highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
